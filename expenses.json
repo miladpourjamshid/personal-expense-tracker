@@ -1,0 +1,52 @@
+[
+    {
+        "amount": 12.5,
+        "category": "food",
+        "description": "lunch"
+    },
+    {
+        "amount": 15.5,
+        "category": "shopping",
+        "description": "clothes"
+    },
+    {
+        "amount": 20.0,
+        "category": "transportation",
+        "description": "uber"
+    },
+    {
+        "amount": 30.0,
+        "category": "food",
+        "description": "dinner"
+    },
+    {
+        "amount": 10.0,
+        "category": "test",
+        "description": "test"
+    },
+    {
+        "amount": 25.0,
+        "category": "food",
+        "description": "lunch"
+    },
+    {
+        "amount": 50.0,
+        "category": "travel",
+        "description": "hotel"
+    },
+    {
+        "amount": 25.0,
+        "category": "food",
+        "description": "lunch"
+    },
+    {
+        "amount": 30.0,
+        "category": "food",
+        "description": "dinner"
+    },
+    {
+        "amount": 40.0,
+        "category": "food",
+        "description": "dinner"
+    }
+]
