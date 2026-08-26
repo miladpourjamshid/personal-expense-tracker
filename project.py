@@ -2,40 +2,38 @@ import json
 
 
 def save_expenses(expenses):
-    with open("expenses.json", "w") as file:
+    """Save expenses to the local JSON data file."""
+    with open("expenses.json", "w", encoding="utf-8") as file:
         json.dump(expenses, file, indent=4)
 
 
 def load_expenses():
+    """Load expenses from disk, returning an empty list when no file exists."""
     try:
-        with open("expenses.json", "r") as file:
+        with open("expenses.json", "r", encoding="utf-8") as file:
             return json.load(file)
-
     except FileNotFoundError:
-        return []               
+        return []
+
 
 def add_expense():
+    """Collect, validate, and return a new expense record."""
     while True:
         try:
             amount = float(input("Amount: $"))
-
             if amount <= 0:
                 print("Amount must be greater than 0.")
                 continue
-
             break
-
         except ValueError:
             print("Please enter a valid number.")
-            continue
-    category = input("Category: ").strip()
 
+    category = input("Category: ").strip()
     while not category:
         print("Category cannot be empty.")
         category = input("Category: ").strip()
 
     description = input("Description: ").strip()
-
     while not description:
         print("Description cannot be empty.")
         description = input("Description: ").strip()
@@ -46,27 +44,42 @@ def add_expense():
         "description": description,
     }
 
-    print("Epense added succesfully!")
-
+    print("Expense added successfully!")
     return expense
 
+
 def calculate_total(expenses):
-    total= 0
+    """Return the total amount across all expenses."""
+    return sum(expense["amount"] for expense in expenses)
+
+
+def filter_by_category(expenses, category):
+    """Return expenses matching a category without case sensitivity."""
+    return [
+        expense
+        for expense in expenses
+        if expense["category"].lower() == category.lower()
+    ]
+
+
+def display_expenses(expenses, title="EXPENSES"):
+    """Display expense records in a readable table-like format."""
+    print(f"\n{title}")
+    print("-" * 28)
+
+    if not expenses:
+        print("No expenses found.")
+        return
 
     for expense in expenses:
-        total += expense["amount"]
+        print(
+            f"${expense['amount']:.2f} | "
+            f"{expense['category']} | "
+            f"{expense['description']}"
+        )
 
-    return total        
+    print("-" * 28)
 
-
-def filter_by_category(expenses, category):   
-    filtered = []
-
-    for expense in expenses:
-        if expense["category"].lower() == category.lower():
-            filtered.append(expense)
-
-    return filtered
 
 def main():
     print("=" * 40)
@@ -75,7 +88,6 @@ def main():
     print("Welcome!")
 
     expenses = load_expenses()
-    
 
     while True:
         print("\n" + "=" * 40)
@@ -87,7 +99,7 @@ def main():
         print("4. Show Total")
         print("5. Exit")
         print("=" * 40)
-        choice = input("Choose an option: ")
+        choice = input("Choose an option: ").strip()
 
         if choice == "1":
             expense = add_expense()
@@ -95,51 +107,19 @@ def main():
             save_expenses(expenses)
 
         elif choice == "2":
-            print("\nEXPENSES")
-            print("-------------------------")
-
-            if not expenses:
-                print("No expenses found.")
-            else:
-                for expense in expenses:
-                    print(
-                        f"${expense['amount']:.2f} | "
-                        f"{expense['category']} | "
-                        f"{expense['description']}"
-                    )
-
-    
-
-                print("------------------------------")
-
+            display_expenses(expenses)
 
         elif choice == "3":
             category = input("Enter a category to filter: ").strip()
-
             filtered = filter_by_category(expenses, category)
-
-            print("\nFILTERED EXPENSES")
-            print("--------------------------")
-
-            if not filtered:
-                print("No expenses found for this category.")
-            else:
-                for expense in filtered:
-                    print(
-                        f"${expense['amount']:.2f} | "
-                        f"{expense['category']} | "
-                        f"{expense['description']}"
-                    )
-
-            print("--------------------------")
+            display_expenses(filtered, "FILTERED EXPENSES")
 
         elif choice == "4":
             total = calculate_total(expenses)
-
             print("\nTOTAL EXPENSES")
-            print("-------------------------")
+            print("-" * 28)
             print(f"Total: ${total:.2f}")
-            print("-------------------------")
+            print("-" * 28)
 
         elif choice == "5":
             print("Goodbye!")
@@ -148,7 +128,6 @@ def main():
         else:
             print("Invalid option. Please choose 1-5.")
 
+
 if __name__ == "__main__":
     main()
-
-
