@@ -60,7 +60,7 @@ def test_save_and_load_expenses(tmp_path, monkeypatch):
     assert loaded == expenses
 
 
-@pytest.mark.parametrize("bad", ["nan", "inf", "-inf", "1e999", "0", "-5", "abc", ""])
+@pytest.mark.parametrize("bad", ["nan", "inf", "-inf", "1e999", "0", "-5", "0.004", "0.0099", "abc", ""])
 def test_add_expense_asks_again_for_invalid_amount(monkeypatch, bad):
     inputs = iter([bad, "12.5", "Food", "Lunch"])
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
@@ -90,3 +90,10 @@ def test_damaged_file_is_reported_and_kept(tmp_path, monkeypatch, content):
 
     assert "expenses.json" in str(error.value)
     assert data_file.read_bytes() == content
+
+
+def test_add_expense_accepts_one_cent(monkeypatch):
+    inputs = iter(["0.01", "Food", "Candy"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+
+    assert project.add_expense()["amount"] == 0.01

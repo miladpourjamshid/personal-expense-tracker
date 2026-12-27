@@ -34,7 +34,7 @@ If the file does not exist, the function returns an empty list. This allows the 
 
 This function asks the user to enter an amount, a category, and a description.
 
-The function validates the amount and makes sure that it is greater than zero.
+The function validates the amount and makes sure that it is at least $0.01.
 
 It also checks that the category and description are not empty.
 
@@ -89,13 +89,13 @@ Input validation is included to prevent invalid or incomplete data from being st
 The program checks that:
 
 - The amount is a valid, finite number.
-- The amount is greater than zero.
+- The amount is at least $0.01.
 - The category is not empty.
 - The description is not empty.
 
 If an invalid amount is entered, the program catches the ValueError exception and asks the user to enter a valid number.
 
-If the amount is zero or negative, the program displays an error message and asks for another amount.
+If the amount is less than $0.01, the program displays an error message and asks for another amount.
 
 If the category or description is empty, the program asks the user to enter the information again.
 
