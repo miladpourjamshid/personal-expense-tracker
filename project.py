@@ -1,4 +1,5 @@
 import json
+import math
 
 
 def save_expenses(expenses):
@@ -8,12 +9,22 @@ def save_expenses(expenses):
 
 
 def load_expenses():
-    """Load expenses from disk, returning an empty list when no file exists."""
+    """Load expenses from disk, returning an empty list when no file exists.
+
+    Raises ValueError when the file is damaged.
+    """
     try:
         with open("expenses.json", "r", encoding="utf-8") as file:
-            return json.load(file)
+            expenses = json.load(file)
     except FileNotFoundError:
         return []
+
+    fields = {"amount", "category", "description"}
+    if not isinstance(expenses, list) or not all(
+        isinstance(expense, dict) and fields <= expense.keys() for expense in expenses
+    ):
+        raise ValueError("unexpected data format")
+    return expenses
 
 
 def add_expense():
@@ -21,6 +32,9 @@ def add_expense():
     while True:
         try:
             amount = float(input("Amount: $"))
+            if not math.isfinite(amount):
+                print("Please enter a valid number.")
+                continue
             if amount <= 0:
                 print("Amount must be greater than 0.")
                 continue
@@ -87,7 +101,13 @@ def main():
     print("=" * 40)
     print("Welcome!")
 
-    expenses = load_expenses()
+    try:
+        expenses = load_expenses()
+    except ValueError as error:
+        raise SystemExit(
+            f"Cannot read expenses.json: {error}\n"
+            "The file was not changed. Repair it, or move it away to start fresh."
+        ) from error
 
     while True:
         print("\n" + "=" * 40)

@@ -88,7 +88,7 @@ Input validation is included to prevent invalid or incomplete data from being st
 
 The program checks that:
 
-- The amount is a valid number.
+- The amount is a valid, finite number.
 - The amount is greater than zero.
 - The category is not empty.
 - The description is not empty.
@@ -106,6 +106,8 @@ The program uses exception handling when converting the user's amount from text 
 A try and except ValueError block prevents the program from crashing if the user enters something that cannot be converted to a number.
 
 The load_expenses() function also handles FileNotFoundError. If expenses.json does not exist, the program returns an empty list instead of stopping with an error.
+
+If expenses.json is damaged, the program explains the problem and exits without changing the file, so the data can be repaired.
 
 ## Testing
 

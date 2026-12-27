@@ -11,7 +11,7 @@ Personal Expense Tracker is a small but complete Python application built to pra
 - Filter expenses by category, case-insensitively
 - Calculate total spending
 - Persist data locally in JSON
-- Handle missing data files safely
+- Handle missing or damaged data files safely
 - Unit tests for core functionality
 
 ## Project structure
@@ -20,7 +20,6 @@ Personal Expense Tracker is a small but complete Python application built to pra
 personal-expense-tracker/
 ├── project.py       # Application logic and command-line interface
 ├── test_project.py  # Unit tests
-├── expenses.json    # Local expense data
 ├── DESIGN.md        # Design and implementation decisions
 └── README.md        # Project documentation
 ```
@@ -46,6 +45,8 @@ git clone https://github.com/miladpourjamshid/personal-expense-tracker.git
 cd personal-expense-tracker
 python3 project.py
 ```
+
+Your expenses are saved in `expenses.json`, which is created on first use and ignored by Git.
 
 ### Run tests
 
