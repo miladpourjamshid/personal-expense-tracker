@@ -1,3 +1,5 @@
+import pytest
+
 import project
 
 
@@ -56,3 +58,35 @@ def test_save_and_load_expenses(tmp_path, monkeypatch):
     loaded = project.load_expenses()
 
     assert loaded == expenses
+
+
+@pytest.mark.parametrize("bad", ["nan", "inf", "-inf", "1e999", "0", "-5", "abc", ""])
+def test_add_expense_asks_again_for_invalid_amount(monkeypatch, bad):
+    inputs = iter([bad, "12.5", "Food", "Lunch"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+
+    assert project.add_expense()["amount"] == 12.5
+
+
+def test_load_expenses_without_file(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+
+    assert project.load_expenses() == []
+
+
+@pytest.mark.parametrize(
+    "content", [b"{broken", b"", b"\xff\xfe\x00", b'{"amount": 1}', b"[1]", b'[{"amount": 1}]']
+)
+def test_damaged_file_is_reported_and_kept(tmp_path, monkeypatch, content):
+    monkeypatch.chdir(tmp_path)
+    data_file = tmp_path / "expenses.json"
+    data_file.write_bytes(content)
+    # If the program starts anyway, add an expense so an overwrite would show.
+    inputs = iter(["1", "5", "Food", "Lunch", "5"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+
+    with pytest.raises(SystemExit) as error:
+        project.main()
+
+    assert "expenses.json" in str(error.value)
+    assert data_file.read_bytes() == content
