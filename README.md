@@ -66,10 +66,6 @@ python3 -m pytest
 - Unit testing
 - Command-line application design
 
-## Video demo
-
-[Watch the project demo](https://youtu.be/XSVI1vOQj9M)
-
 ## Future improvements
 
 - Add expense dates
