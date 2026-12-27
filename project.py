@@ -35,8 +35,8 @@ def add_expense():
             if not math.isfinite(amount):
                 print("Please enter a valid number.")
                 continue
-            if amount <= 0:
-                print("Amount must be greater than 0.")
+            if amount < 0.01:
+                print("Amount must be at least $0.01.")
                 continue
             break
         except ValueError:

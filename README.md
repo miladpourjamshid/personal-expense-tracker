@@ -80,6 +80,10 @@ python3 -m pytest
 - Add a graphical or web interface
 - Migrate persistence to SQLite
 
+## License
+
+[MIT](LICENSE)
+
 ## Author
 
 **Milad Pourjamshid**
